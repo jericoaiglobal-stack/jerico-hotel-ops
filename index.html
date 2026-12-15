@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Jerico Hotel Ops</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 20% 0%,#5a1a22,#2a0c10 60%,#160608);color:#f3e6c8;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:linear-gradient(90deg,#6b1520,#8c1d2b);border-bottom:2px solid #d4af37}
+.logo{font-size:22px;letter-spacing:2px;color:#f5d77a}.logo b{color:#fff}
+select{background:#2a0c10;color:#f5d77a;border:1px solid #d4af37;border-radius:8px;padding:6px}
+nav{display:flex;gap:8px;padding:12px 24px;flex-wrap:wrap}nav button{background:rgba(255,255,255,.05);color:#f5d77a;border:1px solid #d4af37;border-radius:20px;padding:8px 16px;cursor:pointer;font-family:inherit}nav button.on{background:#d4af37;color:#2a0c10}
+main{padding:12px 24px 40px}h2{color:#f5d77a;border-left:4px solid #d4af37;padding-left:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.card{background:rgba(255,255,255,.06);backdrop-filter:blur(6px);border:1px solid #d4af37;border-radius:14px;padding:14px;box-shadow:0 0 18px rgba(212,175,55,.15)}
+.num{font-size:32px;color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.room{text-align:center}.room .n{font-size:24px;color:#fff}.tag{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:12px;font-size:12px;font-family:Arial}
+.dirty{background:#b3261e}.prog{background:#e0a020;color:#222}.done{background:#2e8b57}.ok{background:#d4af37;color:#222}.ooo{background:#555}
+.tk{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.pr{color:#ff8a80;font-family:Arial;font-size:12px}
+.btn{background:linear-gradient(#e9c95a,#b8902a);color:#2a0c10;border:0;border-radius:10px;padding:10px 18px;font-weight:bold;cursor:pointer}
+.sec{display:none}.sec.on{display:block}
+</style><style id="fx3d">
+body{background:#12040a;overflow-x:hidden;perspective:1400px}
+body:before,body:after{content:"";position:fixed;z-index:-2;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.55;animation:orb 18s ease-in-out infinite alternate}
+body:before{background:radial-gradient(#b0203a,transparent 65%);top:-20vmax;left:-15vmax}
+body:after{background:radial-gradient(#d4af37,transparent 65%);bottom:-25vmax;right:-15vmax;animation-delay:-9s;opacity:.35}
+@keyframes orb{to{transform:translate(12vmax,8vmax) scale(1.2)}}
+#orb3{position:fixed;z-index:-2;width:45vmax;height:45vmax;border-radius:50%;background:radial-gradient(#6a2bb8,transparent 65%);filter:blur(100px);opacity:.35;top:30%;left:40%;animation:orb 22s ease-in-out infinite alternate-reverse}
+header{background:rgba(90,15,30,.35)!important;backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);position:sticky;top:0;z-index:10;box-shadow:0 8px 40px rgba(0,0,0,.5),0 0 25px rgba(212,175,55,.35);border-bottom:1px solid rgba(245,215,122,.6)!important}
+.logo{text-shadow:0 0 12px #f5d77a,0 0 30px #d4af37;animation:glow 3s ease-in-out infinite alternate}
+@keyframes glow{to{text-shadow:0 0 20px #fff2b0,0 0 50px #d4af37,0 0 80px #b0203a}}
+h2{text-shadow:0 0 14px rgba(245,215,122,.8)}
+.num,.room .n{text-shadow:0 0 16px rgba(255,230,160,.9)}
+.card{position:relative;overflow:hidden;transform-style:preserve-3d;
+background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.03))!important;
+backdrop-filter:blur(18px) saturate(180%)!important;-webkit-backdrop-filter:blur(18px) saturate(180%);
+border:1px solid rgba(245,215,122,.55)!important;border-radius:20px!important;
+box-shadow:0 20px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -10px 30px rgba(176,32,58,.25),0 0 30px rgba(212,175,55,.3)!important;
+transition:transform .25s ease,box-shadow .25s ease;animation:flyin .9s cubic-bezier(.2,.8,.2,1) both}
+.card:before{content:"";position:absolute;top:0;left:-150%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,60%{left:-150%}100%{left:180%}}
+@keyframes flyin{from{opacity:0;transform:translateZ(-300px) rotateX(35deg) rotateY(-20deg)}to{opacity:1;transform:none}}
+.card:hover{box-shadow:0 35px 80px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.6),0 0 55px rgba(245,215,122,.7)!important}
+button{transition:all .2s;box-shadow:0 0 14px rgba(212,175,55,.35)}
+button:hover{box-shadow:0 0 28px rgba(245,215,122,.9);transform:translateY(-2px)}
+.tag{box-shadow:0 0 12px currentColor}
+.spark{position:fixed;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#ffe9a0;box-shadow:0 0 8px #f5d77a,0 0 16px #d4af37;z-index:-1;animation:rise linear forwards;pointer-events:none}
+@keyframes rise{to{transform:translateY(-110vh) translateX(var(--dx));opacity:0}}
+</style>
+</head><body>
+<header><div class="logo"><b>JERICO</b> HOTEL OPS</div><select id="lang" onchange="L(this.value)"><option value="hu">Magyar</option><option value="en">English</option><option value="uk">Українська</option><option value="es">Español</option></select></header>
+<section class="hero hvh" id="hero"><div class="hv" id="hv" aria-hidden="true"><video class="hvv" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback></video><video class="hvv" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback></video><div class="hv-scrim"></div></div><div class="hero-txt"><div class="kick">HOUSEKEEPING · SERVICES · ROOM SERVICE</div><h1 data-t="hero_t">Takarítás, karbantartás és szobaszerviz egy helyen</h1><p data-t="hero_s">Szobaállapot, takarítás, hibajegyek és vendégkérések egyetlen prémium szállodai platformon.</p><div class="ctas"><a class="p" href="#">Ingyenes próba – 1 hónap</a><a class="s" href="#">Árak</a></div><div class="chk"><span>✓ 4 nyelv</span> &nbsp; <span>✓ Housekeeping + Services külön</span> &nbsp; <span>✓ EU-s szerver, GDPR</span></div></div><div class="hv-cap" id="hvCap"><span class="ic"></span><b></b></div><div class="hv-bar"><i id="hvBar"></i></div><div class="hv-lbl" hidden><span data-t="v1">Ágyazás</span><span data-t="v2">Fürdőszoba</span><span data-t="v3">Takarítókocsi</span><span data-t="v4">Csapjavítás</span><span data-t="v5">Világítás</span><span data-t="v6">Klíma</span><span data-t="v7">Feladatkiosztás</span><span data-t="v8">Ellenőrzött szoba</span><span data-t="v9">Szobaszerviz</span></div></section><div class="hero-line"></div>
+<div class="teams"><button id="tHK" class="team on" onclick="TM('hk')">🧹 HOUSEKEEPING</button><button id="tSV" class="team" onclick="TM('sv')">🔧 SERVICES</button></div>
+<nav><button class="on hk" onclick="S(0,this)" data-t="board">Szobatábla</button><button class="hk" onclick="S(2,this)" data-t="mine">Feladataim</button><button class="sv" onclick="S(1,this)" data-t="tickets">Hibajegyek</button><button class="sv" onclick="S(4,this)" data-t="jobs">Munkáim</button><button class="hk" onclick="S(3,this)" data-t="report">Riport</button><button class="sv" onclick="S(3,this)" data-t="report">Riport</button></nav>
+<main>
+<div class="sec on"><div class="stats"><div class="card"><div data-t="dirty">Piszkos</div><div class="num">7</div></div><div class="card"><div data-t="prog">Takarítás alatt</div><div class="num">4</div></div><div class="card"><div data-t="done">Kész</div><div class="num">9</div></div><div class="card"><div data-t="open">Nyitott hiba</div><div class="num">3</div></div></div>
+<h2 data-t="board">Szobatábla</h2><div class="grid" id="rooms"></div></div>
+<div class="sec"><h2 data-t="tickets">Hibajegyek</h2>
+<div class="card tk"><div><b>214</b> – Csöpög a csap<br><span class="pr">● Sürgős · Kovács P.</span></div><span class="tag prog">Folyamatban</span></div>
+<div class="card tk"><div><b>305</b> – Nem hűt a klíma<br><span class="pr">● Magas · Nincs kiosztva</span></div><span class="tag dirty">Új</span></div>
+<div class="card tk"><div><b>118</b> – Kiégett lámpa<br><span class="pr">● Normál · Szabó J.</span></div><span class="tag done">Kész</span></div>
+<button class="btn" data-t="report_btn">+ Hiba bejelentése</button></div>
+<div class="sec"><h2 data-t="mine">Feladataim</h2><div class="card tk"><div><b>201</b> – Távozó vendég</div><button class="btn">Kész ✓</button></div><div class="card tk"><div><b>203</b> – Maradó vendég</div><button class="btn">Kezdés</button></div></div>
+<div class="sec"><h2 data-t="report">Riport</h2><div class="stats"><div class="card">Elkészült szobák<div class="num">23</div></div><div class="card">Átlagos takarítási idő<div class="num">27 p</div></div><div class="card">Lezárt hibajegyek<div class="num">5</div></div></div></div>
+<div class="sec"><h2>Munkáim – Karbantartó</h2><div class="card tk"><div><b>214</b> – Csöpög a csap<br><span class="pr">● Sürgős</span></div><button class="btn">Lezárás ✓</button></div><div class="card tk"><div><b>305</b> – Nem hűt a klíma<br><span class="pr">● Magas</span></div><button class="btn">Kezdés</button></div></div>
+</main>
+<script>
+var st=[['dirty','Piszkos'],['prog','Takarítás alatt'],['done','Kész'],['ok','Ellenőrzött'],['ooo','Nem kiadható']],h='';
+for(var i=0;i<20;i++){var s=st[(i*7)%5];h+='<div class="card room"><div class="n">'+(101+i+(i>9?90:0))+'</div><span class="tag '+s[0]+'" data-t="'+s[0]+'">'+s[1]+'</span></div>'}document.getElementById('rooms').innerHTML=h;
+function S(n,b){document.querySelectorAll('.sec').forEach((e,i)=>e.classList.toggle('on',i==n));document.querySelectorAll('nav button').forEach(e=>e.classList.remove('on'));b.classList.add('on')}
+var T={en:{board:'Room board',tickets:'Tickets',mine:'My tasks',report:'Report',dirty:'Dirty',prog:'Cleaning',done:'Clean',ok:'Inspected',ooo:'Out of order',open:'Open issues',report_btn:'+ Report issue'},
+uk:{board:'Дошка кімнат',tickets:'Заявки',mine:'Мої завдання',report:'Звіт',dirty:'Брудна',prog:'Прибирання',done:'Готово',ok:'Перевірено',ooo:'Не здається',open:'Відкриті проблеми',report_btn:'+ Повідомити'},
+es:{board:'Habitaciones',tickets:'Incidencias',mine:'Mis tareas',report:'Informe',dirty:'Sucia',prog:'Limpiando',done:'Limpia',ok:'Revisada',ooo:'Fuera de servicio',open:'Incidencias abiertas',report_btn:'+ Reportar'}};
+var HU={};document.querySelectorAll('[data-t]').forEach(e=>HU[e.dataset.t]=HU[e.dataset.t]||e.textContent);
+function L(l){document.querySelectorAll('[data-t]').forEach(e=>{var k=e.dataset.t;e.textContent=l=='hu'?HU[k]:(T[l][k]||HU[k])})}
+</script><style id="fx">
+body{background:#12040a;overflow-x:hidden;font-family:'Segoe UI',system-ui,sans-serif}
+#bg{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);z-index:-3;opacity:.55;animation:fl 14s ease-in-out infinite alternate}
+.o1{width:420px;height:420px;background:#b0172e;top:-120px;left:-100px}.o2{width:360px;height:360px;background:#d4af37;bottom:-120px;right:-80px;animation-delay:-5s;opacity:.35}.o3{width:300px;height:300px;background:#7a1fa0;top:40%;left:50%;animation-delay:-9s;opacity:.3}
+@keyframes fl{to{transform:translate(80px,60px) scale(1.2)}}
+header{background:rgba(90,10,25,.35)!important;backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(245,215,122,.5)!important;box-shadow:0 8px 40px rgba(212,175,55,.25);position:sticky;top:0;z-index:5}
+.logo{font-weight:800;background:linear-gradient(90deg,#fff,#f5d77a,#fff3c4,#d4af37,#fff);background-size:300%;-webkit-background-clip:text;color:transparent!important;animation:sh 4s linear infinite;text-shadow:0 0 25px rgba(245,215,122,.4)}.logo b{color:transparent!important}
+@keyframes sh{to{background-position:300%}}
+nav button{backdrop-filter:blur(10px);transition:.3s;box-shadow:0 0 0 rgba(0,0,0,0)}nav button:hover,nav button.on{box-shadow:0 0 20px #f5d77a,inset 0 0 12px rgba(255,255,255,.4);transform:translateY(-2px)}
+.card{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.03))!important;backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(245,215,122,.55)!important;border-radius:20px!important;box-shadow:0 10px 35px rgba(0,0,0,.5),0 0 25px rgba(212,175,55,.3),inset 0 1px 0 rgba(255,255,255,.35)!important;transform-style:preserve-3d;transition:transform .25s,box-shadow .3s;animation:in .7s both}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:gl 5s ease-in-out infinite}
+.card:hover{box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 45px rgba(245,215,122,.7)!important}
+@keyframes gl{60%,100%{transform:translateX(120%)}}@keyframes in{from{opacity:0;transform:translateY(30px) rotateX(25deg)}}
+.num,.room .n{font-weight:800;text-shadow:0 0 18px rgba(245,215,122,.9)}
+h2{text-shadow:0 0 18px rgba(245,215,122,.6)}
+.tag{box-shadow:0 0 14px currentColor}.dirty{box-shadow:0 0 16px #ff3b30}.done{box-shadow:0 0 16px #34c759}.ok,.prog{box-shadow:0 0 16px #f5d77a}
+.btn{box-shadow:0 0 25px rgba(245,215,122,.7);animation:pu 2s infinite}@keyframes pu{50%{box-shadow:0 0 45px rgba(245,215,122,1)}}
+</style>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><canvas id="bg"></canvas>
+<script>
+(function(){var c=document.getElementById('bg'),x=c.getContext('2d'),p=[];function R(){c.width=innerWidth;c.height=innerHeight}R();onresize=R;
+for(var i=0;i<70;i++)p.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.5,v:Math.random()*.6+.2,a:Math.random()*6});
+(function f(){x.clearRect(0,0,c.width,c.height);p.forEach(function(q){q.y-=q.v;q.a+=.03;if(q.y<0)q.y=c.height;var o=.5+.5*Math.sin(q.a);x.beginPath();x.arc(q.x+Math.sin(q.a)*8,q.y,q.r,0,7);x.fillStyle='rgba(245,215,122,'+o+')';x.shadowBlur=12;x.shadowColor='#f5d77a';x.fill()});requestAnimationFrame(f)})();
+function tilt(e){var el=e.target.closest('.card');if(!el)return;var b=el.getBoundingClientRect(),t=e.touches?e.touches[0]:e,dx=(t.clientX-b.left)/b.width-.5,dy=(t.clientY-b.top)/b.height-.5;el.style.transform='perspective(700px) rotateY('+dx*18+'deg) rotateX('+(-dy*18)+'deg) scale(1.04)'}
+document.addEventListener('mousemove',tilt);document.addEventListener('touchmove',tilt,{passive:true});
+document.addEventListener('mouseout',function(e){var el=e.target.closest&&e.target.closest('.card');if(el)el.style.transform=''});document.addEventListener('touchend',function(){document.querySelectorAll('.card').forEach(function(k){k.style.transform=''})});
+})();
+</script>
+<style>.teams{display:flex;gap:14px;padding:16px 24px 0}.team{flex:1;padding:16px;border-radius:18px;border:1px solid rgba(212,175,55,.6);background:rgba(255,255,255,.06);backdrop-filter:blur(14px);color:#f5d77a;font:bold 17px inherit;letter-spacing:2px;cursor:pointer;transition:.35s}.team.on{background:linear-gradient(135deg,rgba(212,175,55,.85),rgba(120,20,40,.85));color:#fff;box-shadow:0 0 30px #d4af37,inset 0 0 18px rgba(255,255,255,.35);transform:translateY(-3px)}.hidden{display:none!important}.hkt{background:#7a1a2e;color:#fff}.svt{background:#d4af37;color:#2a0c10}</style>
+<script>function TM(t){document.getElementById('tHK').classList.toggle('on',t=='hk');document.getElementById('tSV').classList.toggle('on',t=='sv');document.querySelectorAll('nav .hk').forEach(e=>e.classList.toggle('hidden',t!='hk'));document.querySelectorAll('nav .sv').forEach(e=>e.classList.toggle('hidden',t!='sv'));var b=document.querySelector('nav .'+t);b.click()}TM('hk')</script>
+<div id="orb3"></div><script>
+(function(){
+function tilt(e){var c=e.target.closest('.card');if(!c)return;var r=c.getBoundingClientRect(),p=e.touches?e.touches[0]:e;
+var x=(p.clientX-r.left)/r.width-.5,y=(p.clientY-r.top)/r.height-.5;c.style.transform='rotateY('+(x*18)+'deg) rotateX('+(-y*18)+'deg) translateZ(30px) scale(1.04)';}
+function reset(e){var c=e.target.closest&&e.target.closest('.card');if(c)c.style.transform='';}
+document.addEventListener('mousemove',tilt);document.addEventListener('touchmove',tilt,{passive:true});
+document.addEventListener('mouseout',reset);document.addEventListener('touchend',reset);
+setInterval(function(){var s=document.createElement('div');s.className='spark';s.style.left=Math.random()*100+'vw';s.style.setProperty('--dx',(Math.random()*120-60)+'px');s.style.animationDuration=(6+Math.random()*6)+'s';document.body.appendChild(s);setTimeout(function(){s.remove()},12000)},250);
+})();</script>
+<style id="hero">
+.kick{display:inline-block;margin-bottom:16px;padding:6px 14px;border-radius:999px;border:1px solid rgba(245,215,122,.6);background:rgba(255,255,255,.07);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f5d77a;font-size:12px;letter-spacing:3px;box-shadow:0 0 18px rgba(212,175,55,.35)}
+.hero h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(30px,4.6vw,62px);line-height:1.08;margin:0 0 16px;background:linear-gradient(90deg,#fff3c4,#f5d77a,#ffffff,#d4af37,#fff3c4);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hsh 6s linear infinite;filter:drop-shadow(0 0 18px rgba(245,215,122,.45)) drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+@keyframes hsh{to{background-position:300% 0}}
+.hero p{margin:0 auto;max-width:720px;color:#f8eed6;font-size:clamp(15px,1.6vw,19px);line-height:1.55;text-shadow:0 1px 10px rgba(0,0,0,.75)}
+.hero-line{height:1px;margin:0 24px;background:linear-gradient(90deg,transparent,#d4af37,transparent);box-shadow:0 0 14px #d4af37}
+.hvh{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:clamp(560px,86vh,920px);margin:0;padding:0;overflow:hidden;text-align:center;isolation:isolate;background:#12040a}
+.hv{position:absolute;inset:0;z-index:0;background:#12040a url(https://jericoaiglobal-stack.github.io/jerico-hotel-ops-demo/media/hero-poster.jpg) center/cover no-repeat}
+.hvv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:0;will-change:opacity,transform;backface-visibility:hidden;transform:translateZ(0)}
+.hvv.out{opacity:1;z-index:1}
+.hvv.on{opacity:1;z-index:2;transition:opacity 1.2s ease-in-out;animation:hvkb 9s linear both}
+@keyframes hvkb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hv-scrim{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse 72% 58% at 50% 50%,rgba(18,4,10,.66) 0%,rgba(18,4,10,.42) 55%,rgba(18,4,10,.18) 80%),linear-gradient(180deg,rgba(18,4,10,.7) 0%,rgba(18,4,10,.08) 20%,rgba(18,4,10,.08) 62%,rgba(18,4,10,.82) 90%,#12040a 100%)}
+.hvh .hero-txt{position:relative;z-index:4;max-width:960px;margin:0 auto;padding:76px 22px 96px}
+.hvh .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:26px auto 0;max-width:640px}
+.hvh .ctas a{flex:1 1 250px;display:block;padding:15px 22px;border-radius:14px;font:700 16px/1.2 'Segoe UI',system-ui,sans-serif;text-decoration:none;letter-spacing:.3px;transition:transform .2s,box-shadow .2s}
+.hvh .ctas .p{background:linear-gradient(135deg,#fff3c4,#f5d77a 45%,#b8891f);color:#2a0710;box-shadow:0 8px 28px rgba(212,175,55,.45),inset 0 0 0 1px rgba(255,240,190,.6)}
+.hvh .ctas .s{color:#fff3c4;background:rgba(255,255,255,.08);border:1px solid rgba(245,215,122,.75);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 22px rgba(212,175,55,.25)}
+.hvh .ctas a:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(212,175,55,.6)}
+.hvh .chk{margin-top:16px;color:#f3e6c8;font-size:14px;opacity:.92;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.hv-cap{position:absolute;left:22px;bottom:24px;z-index:5;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(30,6,14,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(245,215,122,.5);color:#fff3c4;font:600 13px/1.2 'Segoe UI',system-ui,sans-serif;text-shadow:0 0 8px rgba(245,215,122,.6);box-shadow:0 0 18px rgba(212,175,55,.25);transition:opacity .35s}
+.hv-cap.chg{opacity:0}
+.hv-bar{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:5;background:rgba(245,215,122,.15)}
+.hv-bar i{display:block;height:100%;background:linear-gradient(90deg,#b8891f,#f5d77a,#fff3c4);box-shadow:0 0 12px #f5d77a;transform-origin:0 50%;transform:scaleX(0)}
+@media(max-width:700px){.hvh{min-height:600px}.hvh .hero-txt{padding:56px 16px 92px}.hvh .ctas a{flex-basis:100%}.hv-cap{left:12px;bottom:16px;font-size:12px;padding:6px 11px}}
+@media(prefers-reduced-motion:reduce){.hvv.on{animation:none;transition:none}}
+</style>
+<script>
+(function(){
+var X={"en": {"hero_t": "Housekeeping, maintenance and room service in one place", "hero_s": "Room status, cleaning, maintenance tickets and guest requests on one premium hotel platform.", "v1": "Bed making", "v2": "Bathroom", "v3": "Housekeeping cart", "v4": "Tap repair", "v5": "Lighting", "v6": "Air conditioning", "v7": "Task assignment", "v8": "Inspected room", "jobs": "My jobs", "v9": "Room service"}, "uk": {"hero_t": "Прибирання, технічне обслуговування та рум-сервіс в одному місці", "hero_s": "Стан номерів, прибирання, заявки на ремонт і запити гостей на одній преміальній готельній платформі.", "v1": "Застеляння ліжка", "v2": "Ванна кімната", "v3": "Візок покоївки", "v4": "Ремонт крана", "v5": "Освітлення", "v6": "Кондиціонер", "v7": "Розподіл завдань", "v8": "Перевірений номер", "jobs": "Мої роботи", "v9": "Рум-сервіс"}, "es": {"hero_t": "Limpieza, mantenimiento y servicio de habitaciones en un solo lugar", "hero_s": "Estado de las habitaciones, limpieza, incidencias y solicitudes de huéspedes en una plataforma hotelera premium.", "v1": "Hacer la cama", "v2": "Baño", "v3": "Carro de limpieza", "v4": "Reparación de grifo", "v5": "Iluminación", "v6": "Aire acondicionado", "v7": "Asignación de tareas", "v8": "Habitación revisada", "jobs": "Mis trabajos", "v9": "Servicio de habitaciones"}};for(var l in X){if(window.T&&T[l]){for(var k in X[l])T[l][k]=X[l][k]}}
+})();
+(function(){
+var hv=document.getElementById('hv');if(!hv)return;
+var C=[['h1','🛏️','v1','35% 45%'],['h2','🛁','v2','50% 50%'],['h3','🧺','v3','45% 50%'],['h4','🔧','v4','45% 42%'],['h5','💡','v5','35% 45%'],['h6','❄️','v6','60% 40%'],['h7','📋','v7','55% 45%'],['h8','✨','v8','55% 50%'],['h9','☕','v9','55% 62%']];
+var V=[].slice.call(hv.querySelectorAll('video')),cap=document.getElementById('hvCap'),bar=document.getElementById('hvBar');
+var FADE=1200,LEAD=1.3,url={},pend={},Q=[],qi=-1,cur=0,curC=-1,nxtC=-1,nxtOK=false,busy=false,vis=true,run=false;
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+V.forEach(function(v){v.muted=true;v.defaultMuted=true;v.playsInline=true;v.loop=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','')});
+function get(i){if(url[i])return Promise.resolve(url[i]);if(pend[i])return pend[i];var s='https://jericoaiglobal-stack.github.io/jerico-hotel-ops-demo/media/'+C[i][0]+'.mp4';
+ pend[i]=(window.fetch?fetch(s).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return url[i]=URL.createObjectURL(b)}):Promise.reject()).catch(function(){return url[i]=s});return pend[i]}
+function shuf(last){var a=C.map(function(_,i){return i});for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}if(a[0]===last){var t2=a[0];a[0]=a[1];a[1]=t2}return a}
+function nextI(){qi++;if(qi>=Q.length){Q=shuf(Q.length?Q[Q.length-1]:-1);qi=0}return Q[qi]}
+function label(i){var s=document.querySelector('.hv-lbl [data-t="'+C[i][2]+'"]');cap.classList.add('chg');setTimeout(function(){cap.querySelector('.ic').textContent=C[i][1];cap.querySelector('b').textContent=s?s.textContent:'';cap.classList.remove('chg')},250)}
+function load(v,i){return get(i).then(function(u){return new Promise(function(res){var done=false;function ok(){if(!done){done=true;res()}}
+ v.style.objectPosition=C[i][3];v.addEventListener('canplaythrough',ok,{once:true});v.src=u;v.load();setTimeout(ok,6000)})})}
+function prep(){nxtOK=false;var c=nextI();nxtC=c;load(V[1-cur],c).then(function(){if(nxtC===c)nxtOK=true;if(qi+1<Q.length)get(Q[qi+1])})}
+function swap(){if(busy||!nxtOK)return;busy=true;var ov=V[cur],nv=V[1-cur];try{nv.currentTime=0}catch(e){}
+ Promise.resolve(nv.play()).then(function(){var go=function(){ov.style.transform=getComputedStyle(ov).transform;ov.classList.remove('on');ov.classList.add('out');void nv.offsetWidth;nv.classList.add('on');cur=1-cur;curC=nxtC;label(curC);
+  setTimeout(function(){ov.classList.remove('out');ov.style.transform='';ov.pause();busy=false;prep()},FADE+80)};
+  if(nv.requestVideoFrameCallback)nv.requestVideoFrameCallback(function(){go()});else setTimeout(go,80)}).catch(function(){busy=false})}
+function tick(){if(!run)return;var v=V[cur];if(v.duration&&!busy){var lim=Math.max(1.5,v.duration-LEAD),t=v.currentTime;bar.style.transform='scaleX('+Math.min(1,t/lim)+')';if(t>=lim)swap()}requestAnimationFrame(tick)}
+function start(){Q=shuf(-1);qi=-1;var c=nextI();curC=c;label(c);if(rm)return;
+ load(V[0],c).then(function(){Promise.resolve(V[0].play()).then(function(){V[0].classList.add('on');run=true;requestAnimationFrame(tick);prep()}).catch(function(){})})}
+function pause(){run=false;V.forEach(function(v){v.pause()})}
+function resume(){if(rm||run||!V[cur].getAttribute('src'))return;Promise.resolve(V[cur].play()).then(function(){run=true;requestAnimationFrame(tick)}).catch(function(){})}
+start();
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;vis?resume():pause()},{threshold:0.05}).observe(hv);
+document.addEventListener('visibilitychange',function(){document.hidden?pause():(vis&&resume())});
+var oL=window.L;if(oL)window.L=function(l){oL.apply(this,arguments);if(curC>=0)label(curC)};
+})();
+</script>
+
+
+
+<style>
+.ops input,.ops select,.ops textarea{background:rgba(255,255,255,.08);border:1px solid rgba(245,215,122,.5);color:#fff;border-radius:10px;padding:8px 10px;margin:4px 6px 4px 0;font:inherit}
+.ops select option{background:#3a0f14}.ops .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.flh{grid-column:1/-1;color:#f5d77a;text-shadow:0 0 12px #d4af37;font-weight:700;margin-top:14px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:99}.modal.on{display:flex}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:1100px;margin:30px auto;padding:0 16px}
+</style>
+<script>
+(function(){
+var K='jho_v1',D=JSON.parse(localStorage.getItem(K)||'null')||{floors:[{f:1,n:50,s:101},{f:2,n:50,s:201}],st:{},tk:[{id:1,r:'214',t:'maint',p:'Sürgős',d:'Csöpög a csap',by:'Recepció',s:'Új'},{id:2,r:'105',t:'clean',p:'Normál',d:'Távozó vendég – teljes takarítás',by:'Diszpécser',s:'Új'}]};
+function sv(){localStorage.setItem(K,JSON.stringify(D))}
+var ST=[['dirty','Piszkos'],['prog','Takarítás alatt'],['done','Kész'],['ok','Ellenőrzött'],['ooo','Nem kiadható']];
+var TY={clean:'🧹 Takarítás',maint:'🔧 Karbantartás',other:'📌 Egyéb',room:'☕ Szobaszerviz'};
+Object.defineProperty(TY,'spa',{enumerable:true,get:function(){return {hu:'💆 Spa-foglalás',en:'💆 Spa booking',uk:'💆 Бронювання СПА',es:'💆 Reserva de spa'}[JLG()]||'💆 Spa-foglalás'}});
+function rooms(){var a=[];D.floors.forEach(function(x){for(var i=0;i<x.n;i++)a.push(String(x.s+i))});return a}
+function JLG(){return window.__jlg||((document.getElementById('lang')||{}).value)||'hu'}
+function STL(k){var l=JLG(),key=ST[k][0];return (l!='hu'&&window.T&&T[l]&&T[l][key])||ST[k][1]}
+function FLH(f,n){var l=JLG();if(l=='en')return 'Floor '+f+' · '+n+(n==1?' room':' rooms');if(l=='es')return 'Planta '+f+' · '+n+(n==1?' habitación':' habitaciones');if(l=='uk'){var m=n%10,c=n%100;return 'Поверх '+f+' · '+n+' '+(m==1&&c!=11?'номер':(m>=2&&m<=4&&(c<12||c>14)?'номери':'номерів'))}return f+'. emelet · '+n+' szoba'}
+function board(){var h='',c={dirty:0,prog:0,done:0,ok:0,ooo:0};D.floors.forEach(function(x){h+='<div class="flh">'+FLH(x.f,x.n)+'</div>';for(var i=0;i<x.n;i++){var r=String(x.s+i),k=D.st[r]||0;c[ST[k][0]]++;h+='<div class="card room" onclick="JHO.cyc(\''+r+'\')"><div class="n">'+r+'</div><span class="tag '+ST[k][0]+'" data-t="'+ST[k][0]+'">'+STL(k)+'</span></div>'}});document.getElementById('rooms').innerHTML=h;var n=document.querySelectorAll('.sec')[0].querySelectorAll('.stats .num');if(n.length>=4){n[0].textContent=c.dirty;n[1].textContent=c.prog;n[2].textContent=c.done+c.ok;n[3].textContent=D.tk.filter(function(t){return (t.t!='clean'&&t.t!='room'&&t.t!='spa')&&t.s!='Kész'}).length}}
+function card(t,btn){return '<div class="card tk"><div><b>'+t.r+'</b> – '+t.d+'<br><span class="pr">'+TY[t.t]+' · ● '+t.p+' · '+t.by+'</span>'+(t.s!='Kész'&&t.id>1e12?' <span class="tsla" data-ts="'+t.id+'" data-t="'+t.t+'" data-p="'+t.p+'"></span>':'')+'</div><div><span class="tag '+(t.s=='Kész'?'done':t.s=='Folyamatban'?'prog':'dirty')+'">'+t.s+'</span> '+btn+'</div></div>'}
+function act(t){return t.s=='Kész'?'':'<button class="btn" onclick="JHO.nx('+t.id+')">'+(t.s=='Új'?'Kezdés':'Kész ✓')+'</button>'}
+function lists(){var S=document.querySelectorAll('.sec');
+S[2].innerHTML='<h2>Feladataim – Housekeeping</h2>'+(D.tk.filter(function(t){return t.t=='clean'}).map(function(t){return card(t,act(t))}).join('')||'<p>Nincs feladat.</p>');
+S[1].innerHTML='<h2>Hibajegyek – Services</h2>'+(D.tk.filter(function(t){return (t.t!='clean'&&t.t!='room'&&t.t!='spa')}).map(function(t){return card(t,act(t))}).join('')||'<p>Nincs hibajegy.</p>');
+S[4].innerHTML='<h2>Munkáim – Karbantartó</h2>'+(D.tk.filter(function(t){return (t.t!='clean'&&t.t!='room'&&t.t!='spa')&&t.s!='Kész'}).map(function(t){return card(t,act(t))}).join('')||'<p>Nincs nyitott munka.</p>');
+var fo=document.getElementById('foList');if(fo)fo.innerHTML=D.tk.slice().reverse().map(function(t){return card(t,'<select onchange="JHO.ss('+t.id+',this.value)">'+['Új','Folyamatban','Kész'].map(function(s){return '<option'+(s==t.s?' selected':'')+'>'+s+'</option>'}).join('')+'</select><button class="btn" onclick="JHO.del('+t.id+')">✕</button>')}).join('');
+var fl=document.getElementById('flList');if(fl)fl.innerHTML=D.floors.map(function(x,i){return '<div class="row card"><b>'+x.f+'. emelet</b> Szobák: <input type="number" min="1" max="300" value="'+x.n+'" onchange="JHO.fe('+i+',\'n\',this.value)"> Kezdő szám: <input type="number" value="'+x.s+'" onchange="JHO.fe('+i+',\'s\',this.value)"><button class="btn" onclick="JHO.fd('+i+')">Törlés</button></div>'}).join('');
+var rs=document.getElementById('tkR');if(rs)rs.innerHTML=rooms().map(function(r){return '<option>'+r+'</option>'}).join('');
+board()}
+window.JHO={cyc:function(r){D.st[r]=((D.st[r]||0)+1)%5;sv();board()},
+nx:function(id){D.tk.forEach(function(t){if(t.id==id)t.s=t.s=='Új'?'Folyamatban':'Kész'});sv();lists()},
+ss:function(id,v){D.tk.forEach(function(t){if(t.id==id)t.s=v});sv();lists()},
+del:function(id){D.tk=D.tk.filter(function(t){return t.id!=id});sv();lists()},
+fe:function(i,k,v){D.floors[i][k]=Math.max(1,parseInt(v)||1);sv();lists()},
+fd:function(i){D.floors.splice(i,1);D.floors.forEach(function(x,j){x.f=j+1});sv();lists()},
+fa:function(){var f=D.floors.length+1;D.floors.push({f:f,n:+document.getElementById('nfN').value||50,s:f*100+1});sv();lists()},
+add:function(){var d=document.getElementById('tkD').value.trim();if(!d){alert('Írd be a leírást');return}D.tk.push({id:Date.now(),r:document.getElementById('tkR').value,t:document.getElementById('tkT').value,p:document.getElementById('tkP').value,d:d,by:document.getElementById('tkB').value,s:'Új'});document.getElementById('tkD').value='';sv();lists()}};
+// front office team
+var tm=document.querySelector('.teams');tm.insertAdjacentHTML('beforeend','<button id="tFO" class="team" onclick="TM(\'fo\')">🛎️ RECEPCIÓ · VEZETÉS</button>');
+var nv=document.querySelector('nav');nv.insertAdjacentHTML('beforeend','<button class="fo hidden" onclick="S(5,this)">Feladat kiadása</button><button class="fo hidden" onclick="S(6,this)">Szobák beállítása</button>');
+document.querySelector('main').insertAdjacentHTML('beforeend','<div class="sec ops"><h2>Feladat / hibajegy kiadása</h2><div class="card"><div class="row">Ki adja: <select id="tkB"><option>Recepció</option><option>Diszpécser</option><option>Vezető</option></select> Szoba: <select id="tkR"></select> Típus: <select id="tkT"><option value="clean">🧹 Takarítás → Housekeeping</option><option value="maint">🔧 Karbantartás → Services</option><option value="other">📌 Egyéb → Services</option></select> Prioritás: <select id="tkP"><option>Normál</option><option>Magas</option><option>Sürgős</option></select></div><div class="row"><input id="tkD" style="flex:1;min-width:220px" placeholder="Leírás, pl. Extra törölköző, csöpög a csap…"><button class="btn" onclick="JHO.add()">+ Kiadás</button></div></div><h2>Összes feladat és hibajegy</h2><div id="foList"></div></div><div class="sec ops"><h2>Szobák beállítása emeletenként</h2><div id="flList"></div><div class="row card">Új emelet, szobák száma: <input id="nfN" type="number" value="50" min="1"><button class="btn" onclick="JHO.fa()">+ Emelet hozzáadása</button></div></div>');
+var oTM=window.TM;window.TM=function(t){document.getElementById('tFO').classList.toggle('on',t=='fo');document.querySelectorAll('nav .fo').forEach(function(e){e.classList.toggle('hidden',t!='fo')});if(t=='fo'){document.getElementById('tHK').classList.remove('on');document.getElementById('tSV').classList.remove('on');document.querySelectorAll('nav .hk,nav .sv').forEach(function(e){e.classList.add('hidden')});document.querySelector('nav .fo').click()}else oTM(t)};
+// CTAs
+document.body.insertAdjacentHTML('beforeend','<div class="modal" id="trial" onclick="if(event.target==this)this.classList.remove(\'on\')"><div class="card ops" style="max-width:420px;width:90%"><h2>Ingyenes próba – 1 hónap</h2><div id="trF"><input placeholder="Név" style="width:95%"><input placeholder="Szálloda neve" style="width:95%"><input placeholder="E-mail" style="width:95%"><div class="row"><button class="btn" onclick="document.getElementById(\'trF\').innerHTML=\'<p>Köszönjük! Hamarosan jelentkezünk.</p>\'">Kérem a próbát</button></div></div></div></div>');
+document.querySelector('main').insertAdjacentHTML('afterend','<section id="prices"><h2 style="text-align:center">Árak</h2><div class="plans"><div class="card"><h3>Start</h3><p>max. 50 szoba</p><div class="num">hamarosan</div></div><div class="card"><h3>Pro</h3><p>max. 200 szoba</p><div class="num">hamarosan</div></div><div class="card"><h3>Enterprise</h3><p>szállodaláncoknak</p><div class="num">egyedi</div></div></div></section>');
+var a=document.querySelectorAll('.ctas a');a[0].onclick=function(e){e.preventDefault();document.getElementById('trial').classList.add('on')};a[1].onclick=function(e){e.preventDefault();document.getElementById('prices').scrollIntoView({behavior:'smooth'})};
+// room service + QR
+var BASE=location.href.replace(/[^\/]*$/,'');
+nv.insertAdjacentHTML('beforeend','<button class="fo hidden" onclick="S(7,this)">☕ Szobaszerviz</button><button class="fo hidden" onclick="S(8,this)">QR-kódok</button>');
+document.querySelector('main').insertAdjacentHTML('beforeend','<div class="sec ops"><h2>☕ Szobaszerviz-rendelések</h2><div id="rsList"></div></div><div class="sec ops"><h2>Szobák QR-kódjai</h2><p>Minden szobának saját kódja van. A vendég beszkenneli, és a telefonján kérhet takarítást, szerelőt vagy szobaszervizt. <button class="btn" onclick="print()">🖨️ Nyomtatás</button></p><div id="qrList" class="plans" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div></div>');
+var oL=lists;lists=function(){oL();var q=document.getElementById('rsList');if(q)q.innerHTML=D.tk.filter(function(t){return t.t=='room'}).slice().reverse().map(function(t){return card(t,act(t))}).join('')||'<p>Nincs rendelés.</p>';var g=document.getElementById('qrList');if(g&&!g.dataset.n||g&&g.dataset.n!=rooms().join()+(window.JHO_HID||'')){g.dataset.n=rooms().join()+(window.JHO_HID||'');g.innerHTML=rooms().map(function(r){var u=BASE+'guest.html?r='+r+(window.JHO_HID?'&h='+window.JHO_HID:'');return '<div class="card" style="text-align:center"><img loading="lazy" style="background:#fff;padding:6px;border-radius:8px;width:120px;height:120px" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data='+encodeURIComponent(u)+'"><div class="num" style="font-size:1.3em">'+r+'</div><a href="'+u+'" target="_blank" style="color:#f5d77a;font-size:.8em">vendégoldal megnyitása</a></div>'}).join('')}};
+setInterval(function(){var n=JSON.parse(localStorage.getItem(K)||'null');if(n&&n.tk.length!=D.tk.length){D.tk=n.tk;lists()}},3000);
+
+var _oL=window.L;window.L=function(l){window.__jlg=l;_oL.apply(this,arguments);try{lists()}catch(e){}};
+window.JHO_RELOAD=function(){try{var n=JSON.parse(localStorage.getItem(K)||'null');if(n){if(n.floors)D.floors=n.floors;D.st=n.st||{};D.tk=n.tk||[]}}catch(e){}try{lists()}catch(e){}};
+lists();
+})();
+</script>
+
+
+<style id="jho-settings">#jsBtn{position:fixed;right:18px;bottom:18px;z-index:9999;padding:12px 18px;border-radius:30px;border:1px solid #d4af37;background:rgba(60,15,20,.75);backdrop-filter:blur(12px);color:#f5d77a;font-weight:700;cursor:pointer;box-shadow:0 0 18px rgba(212,175,55,.45)}
+#jsM{display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.6);align-items:center;justify-content:center}
+#jsM .b{width:min(560px,94vw);max-height:88vh;overflow:auto;background:rgba(55,14,20,.85);backdrop-filter:blur(18px);border:1px solid #d4af37;border-radius:18px;padding:22px;color:#f3e6c8;box-shadow:0 0 40px rgba(212,175,55,.3)}
+#jsM h3{color:#f5d77a;margin:0 0 12px}#jsM label{display:block;font-size:13px;margin:8px 0 3px;color:#e8c96a}
+#jsM input,#jsM textarea{width:100%;box-sizing:border-box;padding:9px;border-radius:9px;border:1px solid rgba(212,175,55,.5);background:rgba(0,0,0,.35);color:#fff}
+#jsM .r{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}#jsM button{padding:10px 16px;border-radius:10px;border:1px solid #d4af37;background:#d4af37;color:#2a0a0e;font-weight:700;cursor:pointer}#jsM button.g{background:transparent;color:#f5d77a}</style>
+<button id="jsBtn">⚙️ Szálloda adatai</button>
+<div id="jsM"><div class="b"><h3>⚙️ Szálloda adatai – vendégoldal és AI-asszisztens</h3><div id="jsF"></div>
+<label>Szobaszerviz-menü (soronként: név; ár Ft)</label><small style="display:block;opacity:.8;margin:-2px 0 6px">Új tétel: új sor · törlés: sor törlése · fordítás (opcionális): <code>név; ár; en=Name; de=Name; ja=名前</code>. Az alap tételek mind a 19 nyelven automatikusan lefordulnak; fordítás nélkül a beírt név jelenik meg.</small><textarea id="jsMenu" rows="9"></textarea>
+<div class="r"><button class="g" onclick="jsC()">Mégse</button><button onclick="jsS()">Mentés</button></div><p id="jsOk" style="color:#9be29b;display:none">✔ Elmentve – a vendégoldal és az asszisztens már ezekből válaszol.</p></div></div>
+<script>(function(){var DEF={wifi:'Jerico-Guest',pass:'jerico2026',bar:'10:00–24:00',rest:'12:00–22:00',bf:'07:00–10:30',spa:'09:00–20:00',co:'11:00',ci:'14:00',rec:'0–24',tel:'9',park:'5000 Ft'};
+var L=[['wifi','Wi-Fi hálózat neve'],['pass','Wi-Fi jelszó'],['bar','Bár nyitvatartás'],['rest','Étterem nyitvatartás'],['bf','Reggeli'],['spa','Wellness / medence'],['ci','Bejelentkezés'],['co','Kijelentkezés'],['rec','Recepció nyitva'],['tel','Recepció mellék'],['park','Parkolás díja']];
+var MD='☕ Eszpresszó; 900\n☕ Cappuccino; 1200\n🫖 Tea; 800\n🥐 Croissant; 900\n🍳 Reggeli tál; 4500\n🥪 Szendvics; 2900\n🍷 Pohár bor; 2200\n💧 Ásványvíz; 700';
+window.jsO=function(){var K=JSON.parse(localStorage.getItem('jho_kb')||'null')||DEF;document.getElementById('jsF').innerHTML=L.map(function(x){return '<label>'+x[1]+'</label><input id="js_'+x[0]+'" value="'+String(K[x[0]]||'').replace(/"/g,'&quot;')+'">'}).join('');document.getElementById('jsMenu').value=localStorage.getItem('jho_menu_txt')||MD;document.getElementById('jsOk').style.display='none';document.getElementById('jsM').style.display='flex'};
+window.jsC=function(){document.getElementById('jsM').style.display='none'};
+window.jsS=function(){var K={};L.forEach(function(x){K[x[0]]=document.getElementById('js_'+x[0]).value.trim()});localStorage.setItem('jho_kb',JSON.stringify(K));var t=document.getElementById('jsMenu').value;localStorage.setItem('jho_menu_txt',t);localStorage.setItem('jho_menu',JSON.stringify(t.split('\n').map(function(l){var p=l.split(';');return p[0].trim()?{n:p[0].trim(),p:parseInt((p[1]||'0').replace(/\D/g,''))||0}:null}).filter(Boolean)));document.getElementById('jsOk').style.display='block'};
+document.getElementById('jsBtn').onclick=jsO;})();</script>
+<script>(function(){var st=document.createElement('style');st.textContent='.tsla{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:10px;font-size:.8em;background:rgba(212,175,55,.18);color:#f5d77a}.tsla.w{background:rgba(255,150,0,.25);color:#ffb347}.tsla.l{background:rgba(220,30,30,.3);color:#ff6b6b;font-weight:700}';document.head.appendChild(st);
+function f(ms){var m=Math.floor(ms/60000);return m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m'}
+function lim(t,p){var b={room:30,clean:45,maint:120,other:240}[t]||120;if(/S\u00fcrg|Magas|Urgent|High/i.test(p))b=Math.min(b,30);return b*60000}
+function u(){var n=Date.now();document.querySelectorAll('.tsla').forEach(function(e){var e0=n-(+e.dataset.ts),L=lim(e.dataset.t,e.dataset.p),r=L-e0;e.className='tsla'+(r<0?' l':r<L/4?' w':'');e.textContent='\u23f1 '+f(e0)+(r<0?' \u00b7 \u26a0 +'+f(-r):' \u00b7 \u23f3 '+f(r))})}
+setInterval(u,1000);u()})();</script><script src="staff-i18n.js"></script><script src="tickets.js"></script><script src="checklist.js"></script><script src="chatbot.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="auth.js"></script>
+
+</body></html>
