@@ -27,7 +27,7 @@ function score(){var n=items().length,c=0;for(var i=0;i<n;i++)if(chk[i])c++;retu
 function render(){var L=t(),c=document.getElementById('ckx-c'),s=score();
 var h='<h3>'+L.title+'</h3><div class="row"><div><label>'+L.room+'</label><input type="text" id="ckx-r" value="'+e(rm)+'" placeholder="101"></div><div><label>'+L.type+'</label><select id="ckx-t">'+L.types.map(function(x,i){return'<option value="'+i+'"'+(i==ty?' selected':'')+'>'+x+'</option>'}).join('')+'</select></div></div><label>'+L.insp+'</label><input type="text" id="ckx-w" value="'+e(who)+'">';
 items().forEach(function(x,i){h+='<label class="it"><input type="checkbox" data-i="'+i+'"'+(chk[i]?' checked':'')+'> '+e(x)+'</label>'});
-h+='<label>'+L.photo+'</label><input type="file" accept="image/*" id="ckx-p">'+(photo?'<img src="'+photo+'" style="max-width:90px;border-radius:8px;margin-top:6px">':'');
+h+='<label>'+L.photo+'</label><input type="file" accept="image/*" capture="environment" id="ckx-p">'+(photo?'<img src="'+photo+'" style="max-width:90px;border-radius:8px;margin-top:6px">':'');
 h+='<div class="sc">'+L.score+': '+s+'% · '+(s>=90?'✅ '+L.pass:'⚠️ '+L.fail)+'</div><button class="bt" data-a="save">'+L.save+'</button><button class="bt" data-a="x">'+L.close+'</button><h3 style="margin-top:18px">'+L.hist+'</h3>';
 var hs=ld();if(!hs.length)h+='<p>'+L.none+'</p>';
 hs.slice(0,10).forEach(function(x){h+='<div class="hs" style="border-left-color:'+(x.s>=90?'#4caf50':'#e53935')+'"><b>'+e(x.r)+'</b> · '+(L.types[x.ty]||'')+' · '+L.score+': <b>'+x.s+'%</b> '+(x.s>=90?'✅':'⚠️')+'<br><small>'+e(x.w)+' · '+new Date(x.at).toLocaleString()+'</small>'+(x.p?'<img src="'+x.p+'">':'')+'</div>'});
