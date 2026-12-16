@@ -257,4 +257,9 @@ function lim(t,p){var b={room:30,clean:45,maint:120,other:240}[t]||120;if(/S\u00
 function u(){var n=Date.now();document.querySelectorAll('.tsla').forEach(function(e){var e0=n-(+e.dataset.ts),L=lim(e.dataset.t,e.dataset.p),r=L-e0;e.className='tsla'+(r<0?' l':r<L/4?' w':'');e.textContent='\u23f1 '+f(e0)+(r<0?' \u00b7 \u26a0 +'+f(-r):' \u00b7 \u23f3 '+f(r))})}
 setInterval(u,1000);u()})();</script><script src="staff-i18n.js"></script><script src="tickets.js"></script><script src="checklist.js"></script><script src="chatbot.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="auth.js"></script>
 
+<style id="fab-mobile">@media (max-width:760px){body{padding-bottom:84px!important}
+#tkx-b,#ckx-b,#jsBtn{bottom:12px!important;top:auto!important;right:auto!important;width:56px;height:52px;padding:0!important;font-size:22px!important;display:flex;align-items:center;justify-content:center;border-radius:16px!important}
+#tkx-b{left:calc(50% - 92px)!important}#ckx-b{left:calc(50% - 28px)!important}#jsBtn{left:calc(50% + 36px)!important}}</style>
+<script>(function(){function f(){var m=matchMedia('(max-width:760px)').matches;['tkx-b','ckx-b','jsBtn'].forEach(function(id){var b=document.getElementById(id);if(!b)return;if(!b.dataset.full)b.dataset.full=b.textContent;var ic=(b.dataset.full.trim().split(/\s+/)[0])||b.dataset.full;b.textContent=m?ic:b.dataset.full;b.title=b.dataset.full.replace(ic,'').trim();b.setAttribute('aria-label',b.title);});}
+addEventListener('load',function(){f();setTimeout(f,800);setTimeout(f,2500)});addEventListener('resize',f);})();</script>
 </body></html>
